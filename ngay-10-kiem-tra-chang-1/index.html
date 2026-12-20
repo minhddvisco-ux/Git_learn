@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ngày 10 · Kiểm tra chặng 1: đưa dự án thật vào Git</title>
+<link rel="stylesheet" href="../assets/style.css"><script src="../assets/quiz.js"></script></head>
+<body data-day="10"><main>
+<div class="kicker">Ngày 10 · khoảng 45 phút</div>
+<h1>Kiểm tra chặng 1: đưa dự án thật vào Git</h1>
+<p id="score" class="score"></p>
+<div class="box win"><strong>Mục tiêu hôm nay:</strong> một dự án hoặc thư mục cá nhân thật của bạn được Git quản lý, có <code>.gitignore</code> đúng và ít nhất 3 commit có chủ đích. Đây là mốc hoàn thành chặng 1.</div>
+
+<h2>1. Kiểm tra trộn (không mở bài cũ)</h2>
+<div class="quiz" data-answer="1" data-why="Commit lấy staging; phần sửa sau add vẫn là modified.">
+<p class="q">1. Add, sửa thêm, commit. Phần sửa thêm ở đâu?</p>
+<button>Trong commit vừa tạo</button><button>Vẫn là modified trên máy</button><button>Trong staging area</button></div>
+<div class="quiz" data-answer="2" data-why="Chưa commit thì Git không có bản sao để cứu.">
+<p class="q">2. Thay đổi nào <em>không</em> cứu được nếu lỡ tay?</p>
+<button>Commit đã bị amend</button><button>Commit đã bị revert</button><button>Phần sửa chưa commit</button></div>
+<div class="quiz" data-answer="0" data-why="--staged so staging với commit cuối.">
+<p class="q">3. Xem đúng thứ sắp vào commit?</p>
+<button><code>git diff --staged</code></button><button><code>git status --diff</code></button><button><code>git show --staged</code></button></div>
+<div class="quiz" data-answer="1" data-why="File đã theo dõi cần git rm --cached để .gitignore có tác dụng.">
+<p class="q">4. <code>.env</code> đã commit, giờ muốn Git bỏ qua. Bước còn thiếu?</p>
+<button>Chạy <code>git restore .env</code></button><button>Chạy <code>git rm --cached .env</code></button><button>Chạy <code>git revert .env</code></button></div>
+<div class="quiz" data-answer="2" data-why="Đã chia sẻ thì revert, không viết lại lịch sử.">
+<p class="q">5. Commit đã push bị lỗi. Lệnh nào?</p>
+<button><code>git commit --amend</code></button><button><code>git reset --soft</code></button><button><code>git revert</code></button></div>
+<div class="quiz" data-answer="0" data-why="show commit:file chỉ in nội dung, không đổi gì.">
+<p class="q">6. Chỉ <em>xem</em> file ở commit cũ, không đổi gì?</p>
+<button><code>git show HEAD~3:file</code></button><button><code>git restore --source=HEAD~3</code></button><button><code>git reset --soft HEAD~3</code></button></div>
+
+<h2>2. Dự án thật</h2>
+<ol>
+<li><strong>Chọn thư mục:</strong> một dự án code hoặc thư mục tài liệu cá nhân. <em>Không</em> chọn cả <code>C:\Users\TênBạn</code> hay cả ổ đĩa, Git sẽ theo dõi hàng nghìn file không liên quan.</li>
+<li><strong>Mở Git Bash tại đó:</strong> trong File Explorer, chuột phải vào thư mục → <em>Open Git Bash here</em> (Windows 11: <em>Show more options</em> trước). Hoặc <code>cd "/c/Users/TênBạn/Documents/Du an"</code>, nhớ để đường dẫn có dấu cách trong ngoặc kép.</li>
+<li><code>git init</code>. Lệnh này chỉ tạo thư mục ẩn <code>.git</code>, không thay đổi file nào của bạn.<a class="cite" href="https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository">[1]</a></li>
+<li>Chạy <code>git status</code> và đọc kỹ: có gì <em>không nên</em> lưu không (thư viện tải về, file build, file có mật khẩu, file rất lớn)? Viết <code>.gitignore</code> cho đến khi <code>git status</code> chỉ còn thứ bạn muốn giữ. Mẫu theo ngôn ngữ ở <a href="https://github.com/github/gitignore">github/gitignore</a>.</li>
+<li>Commit đầu tiên: <code>.gitignore</code>. Commit thứ hai: phần còn lại, message <code>Thêm mã nguồn ban đầu</code>.</li>
+<li>Làm việc bình thường trên dự án, và tạo ít nhất một commit có chủ đích (dùng <code>git diff --staged</code> trước khi commit).</li>
+</ol>
+<h3>Tự chấm</h3>
+<pre>git log --oneline      # ít nhất 3 commit, message rõ nghĩa
+git status             # working tree clean, hoặc chỉ có việc bạn đang làm dở
+git ls-files | head -30   # danh sách file Git đang theo dõi: có gì lạ không?</pre>
+
+<h2>3. Gửi giáo viên</h2>
+<p>Gửi vào thread: điểm quiz, kết quả <code>git log --oneline</code>, nội dung <code>.gitignore</code>, và một chỗ bạn thấy khó nhất trong 10 ngày. Giáo viên sẽ dựa vào đó để soạn chặng 2.</p>
+
+<h2>4. Tự đánh giá</h2>
+<p><label><input type="checkbox">Quiz đúng ít nhất 5/6 câu.</label><br>
+<label><input type="checkbox">Dự án thật đã có Git, .gitignore và ít nhất 3 commit.</label><br>
+<label><input type="checkbox"><code>git ls-files</code> không chứa file rác hay file bí mật.</label><br>
+<label><input type="checkbox">Đã gửi kết quả cho giáo viên.</label></p>
+<p><small>[1] Pro Git <a href="https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository">§2.1 Getting a Git Repository</a></small></p>
+
+<div class="box">Chỗ nào chưa rõ, cứ hỏi giáo viên (Claude) trong thread học Git. Hỏi "tại sao" luôn đáng giá hơn học thuộc lệnh.</div>
+<nav class="course"><a href="../ngay-09-hoan-tac-commit/index.html">← Ngày 09</a><a href="../index.html">Mục lục</a><span></span></nav>
+</main></body></html>

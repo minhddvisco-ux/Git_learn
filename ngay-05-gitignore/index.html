@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ngày 05 · Bảo Git bỏ qua file rác: .gitignore</title>
+<link rel="stylesheet" href="../assets/style.css"><script src="../assets/quiz.js"></script></head>
+<body data-day="05"><main>
+<div class="kicker">Ngày 05 · khoảng 30 phút</div>
+<h1>Bảo Git bỏ qua file rác: .gitignore</h1>
+<p id="score" class="score"></p>
+<h2>0. Ôn lại</h2>
+<div class="quiz" data-answer="1" data-why="git diff --staged cho thấy thứ sẽ vào commit kế tiếp.">
+<p class="q">Lệnh nào cho thấy những dòng sắp vào commit?</p>
+<button><code>git diff</code></button><button><code>git diff --staged</code></button><button><code>git log -p</code></button></div>
+
+<div class="box win"><strong>Mục tiêu hôm nay:</strong> <code>git status</code> của bạn sạch bóng, không còn thư viện tải về, file log, hay file chứa mật khẩu.</div>
+
+<h2>1. Học</h2>
+<p>Dự án thật luôn có file không nên lưu vào Git: thư viện tải về (<code>node_modules/</code>), file sinh ra khi chạy (<code>*.log</code>, <code>__pycache__/</code>), file chứa mật khẩu (<code>.env</code>), và file rác của Windows (<code>Thumbs.db</code>, <code>desktop.ini</code>). Bạn liệt kê chúng trong file <code>.gitignore</code> ở gốc dự án.<a class="cite" href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository#_ignoring">[1]</a></p>
+<table><tr><th>Mẫu</th><th>Bỏ qua</th></tr>
+<tr><td><code>*.log</code></td><td>Mọi file đuôi .log</td></tr>
+<tr><td><code>node_modules/</code></td><td>Cả thư mục node_modules</td></tr>
+<tr><td><code>.env</code></td><td>Đúng file .env</td></tr>
+<tr><td><code>!quan-trong.log</code></td><td>Ngoại lệ: <em>vẫn</em> theo dõi file này</td></tr></table>
+<div class="box"><strong>Bẫy quan trọng:</strong> <code>.gitignore</code> chỉ có tác dụng với file <em>chưa</em> được theo dõi. File đã commit rồi thì Git vẫn tiếp tục theo dõi. Muốn ngừng, dùng <code>git rm --cached tên-file</code>: lệnh này bỏ file khỏi Git nhưng <strong>giữ nguyên</strong> file trên máy bạn.<a class="cite" href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository#_removing_files">[2]</a></div>
+<p>GitHub có sẵn mẫu <code>.gitignore</code> cho từng ngôn ngữ tại <a href="https://github.com/github/gitignore">github/gitignore</a>.</p>
+
+<h2>2. Thực hành</h2>
+<pre>cd ~/git-lab/so-tay
+mkdir node_modules &amp;&amp; touch node_modules/thu-vien.js debug.log .env
+git status</pre>
+<p>Bạn thấy 3 thứ rác. Tạo <code>.gitignore</code>:</p>
+<pre>printf 'node_modules/\n*.log\n.env\nThumbs.db\ndesktop.ini\n' &gt; .gitignore
+git status
+git check-ignore -v debug.log</pre>
+<details><summary>Đáp án</summary><p><code>git status</code> giờ chỉ còn <code>?? .gitignore</code>. <code>check-ignore -v</code> in ra <code>.gitignore:2:*.log	debug.log</code>, nghĩa là dòng 2 của .gitignore đang chặn file này. Hãy commit file <code>.gitignore</code>.</p></details>
+<h3>Thử bẫy</h3>
+<pre>echo "mat-khau=123" &gt; bi-mat.txt
+git add bi-mat.txt &amp;&amp; git commit -m "Thêm bi-mat.txt"
+echo "bi-mat.txt" &gt;&gt; .gitignore
+echo "mat-khau=456" &gt; bi-mat.txt
+git status</pre>
+<p><strong>Nhiệm vụ:</strong> <code>bi-mat.txt</code> vẫn hiện là modified dù đã ở trong .gitignore. Làm cho Git ngừng theo dõi nó mà file vẫn còn trên máy, rồi commit.</p>
+<details><summary>Gợi ý</summary><p><code>git rm --cached bi-mat.txt</code>, rồi <code>git add .gitignore</code> và commit. Lưu ý: bản cũ vẫn nằm trong lịch sử. Mật khẩu thật đã lỡ commit thì phải đổi mật khẩu.</p></details>
+
+<h2>3. Kiểm tra</h2>
+<div class="quiz" data-answer="2" data-why=".gitignore không tác động tới file đã được theo dõi.">
+<p class="q">File đã commit, sau đó bạn thêm nó vào .gitignore. Chuyện gì xảy ra?</p>
+<button>Git xoá file khỏi máy</button><button>Git ngừng theo dõi ngay</button><button>Git vẫn tiếp tục theo dõi</button></div>
+<div class="quiz" data-answer="0" data-why="--cached chỉ bỏ khỏi Git, không đụng tới file trên đĩa.">
+<p class="q"><code>git rm --cached a.txt</code> làm gì?</p>
+<button>Bỏ khỏi Git, giữ trên máy</button><button>Xoá khỏi máy và Git</button><button>Chỉ xoá khỏi thư mục</button></div>
+<div class="quiz" data-answer="1" data-why="check-ignore -v chỉ ra file .gitignore và dòng nào đang chặn.">
+<p class="q">Muốn biết dòng nào trong .gitignore đang chặn một file, dùng lệnh nào?</p>
+<button><code>git status --ignored</code></button><button><code>git check-ignore -v</code></button><button><code>git diff --ignored</code></button></div>
+
+<h2>4. Tự đánh giá</h2>
+<p><label><input type="checkbox">.gitignore của tôi đã được commit.</label><br>
+<label><input type="checkbox"><code>bi-mat.txt</code> không còn được theo dõi nhưng vẫn ở trên máy.</label><br>
+<label><input type="checkbox">Tôi hiểu vì sao lỡ commit mật khẩu thì phải đổi mật khẩu.</label></p>
+<h2>Đọc thêm</h2>
+<p>Pro Git <a href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository">§2.2, phần "Ignoring Files"</a>.</p>
+<p><small>[1] Pro Git §2.2 Ignoring Files · [2] Pro Git §2.2 Removing Files</small></p>
+
+<div class="box">Chỗ nào chưa rõ, cứ hỏi giáo viên (Claude) trong thread học Git. Hỏi "tại sao" luôn đáng giá hơn học thuộc lệnh.</div>
+<nav class="course"><a href="../ngay-04-xem-thay-doi/index.html">← Ngày 04</a><a href="../index.html">Mục lục</a><a href="../ngay-06-on-tap-1/index.html">Ngày 06 →</a></nav>
+</main></body></html>

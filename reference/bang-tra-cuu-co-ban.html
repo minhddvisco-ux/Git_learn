@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bảng tra cứu Git cơ bản</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<div class="kicker">Tra cứu · In ra được</div>
+<h1>Bảng tra cứu: vùng dữ liệu &amp; trạng thái</h1>
+<div class="diagram">  WORKING TREE ──git add──►  STAGING AREA ──git commit──►  .git ──git push──► REMOTE
+   (modified)                  (staged)                  (committed)</div>
+<table>
+<tr><th>Lệnh</th><th>Làm gì</th></tr>
+<tr><td><code>git init -b main</code></td><td>Tạo repo mới, nhánh đầu tiên tên <code>main</code></td></tr>
+<tr><td><code>git status</code></td><td>Mỗi file đang ở trạng thái nào. Chạy sau <em>mọi</em> lệnh.</td></tr>
+<tr><td><code>git status -s</code></td><td>Bản ngắn: cột trái = staging, cột phải = working tree (<code>??</code> untracked, <code>A </code> mới staged, <code> M</code> sửa chưa stage, <code>M </code> sửa đã stage)</td></tr>
+<tr><td><code>git add &lt;file&gt;</code></td><td>Stage phiên bản hiện tại của file</td></tr>
+<tr><td><code>git commit -m "..."</code></td><td>Lưu ảnh chụp của staging area vào <code>.git</code></td></tr>
+<tr><td><code>git log --oneline</code></td><td>Lịch sử commit, mỗi commit một dòng</td></tr>
+<tr><td><code>git show HEAD:&lt;file&gt;</code></td><td>Nội dung file trong commit mới nhất</td></tr>
+</table>
+<h2>Đọc <code>git status</code></h2>
+<table>
+<tr><th>Git ghi</th><th>Nghĩa là</th></tr>
+<tr><td>Untracked files</td><td>File mới Git chưa từng theo dõi</td></tr>
+<tr><td>Changes to be committed</td><td><strong>Staged</strong>: sẽ vào commit kế tiếp</td></tr>
+<tr><td>Changes not staged for commit</td><td><strong>Modified</strong>: đã sửa, chưa add</td></tr>
+<tr><td>nothing to commit, working tree clean</td><td>Mọi thứ đã <strong>committed</strong></td></tr>
+</table>
+<p><small>Nguồn: <a href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository">Pro Git §2.2</a>. Output kiểm tra trên Git 2.43.</small></p>
+<nav class="course"><a href="../index.html">← Mục lục</a><span></span></nav>
+</main></body></html>

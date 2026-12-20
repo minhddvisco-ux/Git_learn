@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ngày 08 · Du hành thời gian: lấy lại phiên bản cũ</title>
+<link rel="stylesheet" href="../assets/style.css"><script src="../assets/quiz.js"></script></head>
+<body data-day="08"><main>
+<div class="kicker">Ngày 08 · khoảng 35 phút</div>
+<h1>Du hành thời gian: lấy lại phiên bản cũ</h1>
+<p id="score" class="score"></p>
+<h2>0. Ôn lại</h2>
+<div class="quiz" data-answer="1" data-why="restore --staged chỉ gỡ khỏi staging, giữ nội dung.">
+<p class="q">Lỡ add nhầm file, lệnh an toàn để gỡ là?</p>
+<button><code>git restore file</code></button><button><code>git restore --staged file</code></button><button><code>git rm file</code></button></div>
+
+<div class="box win"><strong>Mục tiêu hôm nay:</strong> xem nội dung một file ở bất kỳ commit cũ nào, và lấy lại phiên bản đó khi cần. Đây là lý do lớn nhất để dùng Git cho dự án cá nhân.</div>
+
+<h2>1. Học</h2>
+<h3>Gọi tên một commit cũ</h3>
+<p><code>HEAD</code> là commit bạn đang đứng (thường là commit mới nhất). <code>HEAD~1</code> là commit trước đó, <code>HEAD~2</code> là trước nữa. Bạn cũng có thể dùng mã hash rút gọn từ <code>git log --oneline</code>.<a class="cite" href="https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection">[1]</a></p>
+<table><tr><th>Lệnh</th><th>Làm gì</th></tr>
+<tr><td><code>git log --oneline -- file</code></td><td>Chỉ các commit có đụng tới file này</td></tr>
+<tr><td><code>git show HEAD~2:file</code></td><td>In nội dung file ở commit đó (không đổi gì)</td></tr>
+<tr><td><code>git restore --source=HEAD~2 file</code></td><td>Ghi đè file trên máy bằng bản ở commit đó</td></tr></table>
+<p>Sau khi <code>restore --source</code>, file chỉ là <em>modified</em>. Bạn xem lại, rồi commit nếu muốn giữ. Lịch sử cũ không bị đụng tới.</p>
+
+<h2>2. Thực hành</h2>
+<pre>cd ~/git-lab/so-tay
+git log --oneline -- viec-can-lam.txt</pre>
+<h3>Bước 1: đoán <code>git show HEAD~1:viec-can-lam.txt</code> in gì, rồi chạy</h3>
+<details><summary>Cách kiểm tra</summary><p>So với <code>git log -p -- viec-can-lam.txt</code>, lệnh in ra từng commit kèm diff của nó. Nếu commit HEAD~1 không đụng tới file thì nội dung bằng bản ở commit gần nhất trước đó có đụng.</p></details>
+<h3>Bước 2: tự làm</h3>
+<p>Đưa <code>viec-can-lam.txt</code> về đúng nội dung của <strong>commit đầu tiên</strong> đã thêm nó (chỉ có "Mua sữa"), rồi commit với message <code>Khôi phục danh sách ban đầu</code>.</p>
+<details><summary>Gợi ý</summary><p>Lấy hash của commit đó trong <code>git log --oneline -- viec-can-lam.txt</code> (dòng dưới cùng), rồi <code>git restore --source=&lt;hash&gt; viec-can-lam.txt</code>.</p></details>
+<p><strong>Tự chấm:</strong> <code>cat viec-can-lam.txt</code> chỉ còn "Mua sữa", và <code>git log --oneline</code> vẫn giữ <em>mọi</em> commit cũ cộng thêm một commit mới.</p>
+
+<h2>3. Kiểm tra</h2>
+<div class="quiz" data-answer="2" data-why="HEAD~2 là hai commit trước HEAD.">
+<p class="q"><code>HEAD~2</code> là commit nào?</p>
+<button>Commit thứ hai từ đầu</button><button>Commit sau HEAD hai bước</button><button>Hai commit trước HEAD</button></div>
+<div class="quiz" data-answer="0" data-why="git show commit:file chỉ in ra, không đổi gì trên máy.">
+<p class="q"><code>git show HEAD~1:a.txt</code> có thay đổi file trên máy không?</p>
+<button>Không, chỉ in nội dung</button><button>Có, ghi đè file hiện tại</button><button>Có, tạo commit mới luôn</button></div>
+<div class="quiz" data-answer="1" data-why="Lấy bản cũ chỉ tạo thay đổi mới; các commit cũ vẫn nguyên.">
+<p class="q">Sau khi khôi phục bản cũ và commit, các commit ở giữa thì sao?</p>
+<button>Bị xoá khỏi lịch sử</button><button>Vẫn còn nguyên trong lịch sử</button><button>Bị gộp thành một commit</button></div>
+
+<h2>4. Tự đánh giá</h2>
+<p><label><input type="checkbox">Tôi xem được nội dung file ở một commit bất kỳ.</label><br>
+<label><input type="checkbox">Tôi đã khôi phục bản cũ và commit lại, lịch sử không mất gì.</label></p>
+<h2>Đọc thêm</h2>
+<p>Pro Git <a href="https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection">§7.1 Revision Selection</a>, phần "Ancestry References".</p>
+<p><small>[1] Pro Git §7.1</small></p>
+
+<div class="box">Chỗ nào chưa rõ, cứ hỏi giáo viên (Claude) trong thread học Git. Hỏi "tại sao" luôn đáng giá hơn học thuộc lệnh.</div>
+<nav class="course"><a href="../ngay-07-hoan-tac-truoc-commit/index.html">← Ngày 07</a><a href="../index.html">Mục lục</a><a href="../ngay-09-hoan-tac-commit/index.html">Ngày 09 →</a></nav>
+</main></body></html>

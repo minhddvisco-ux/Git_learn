@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ngày 02 · Ba trạng thái của một file</title>
+<link rel="stylesheet" href="../assets/style.css"><script src="../assets/quiz.js"></script></head>
+<body data-day="02"><main>
+<div class="kicker">Ngày 02 · khoảng 25 phút</div>
+<h1>Ba trạng thái của một file</h1>
+<p id="score" class="score"></p>
+<h2>0. Ôn lại ngày 1</h2>
+<div class="quiz" data-answer="1" data-why="git config --global --list liệt kê cấu hình chung của bạn.">
+<p class="q">Lệnh nào cho bạn xem tên và email Git đang dùng?</p>
+<button><code>git status --global</code></button><button><code>git config --global --list</code></button><button><code>git log --global --list</code></button></div>
+<div class="box win"><strong>Thắng lợi của bài:</strong> nhìn một chuỗi lệnh, bạn nói đúng mỗi file đang <em>modified</em>, <em>staged</em> hay <em>committed</em>, và giải thích vì sao một dòng bạn vừa sửa <em>không</em> vào commit.</div>
+
+<h2>1. Ý chính</h2>
+<p>Pro Git gọi đây là <em>"điều chính cần nhớ về Git"</em>: một file luôn ở một trong ba trạng thái.<a class="cite" href="https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F#_the_three_states">[1]</a></p>
+<table>
+<tr><th>Trạng thái</th><th>Nghĩa là</th><th>Nằm ở vùng</th></tr>
+<tr><td><strong>Modified</strong></td><td>Bạn đã sửa file nhưng chưa đánh dấu để commit.</td><td>Working tree (thư mục bạn đang làm)</td></tr>
+<tr><td><strong>Staged</strong></td><td>Bạn đã đánh dấu <em>phiên bản hiện tại</em> của file để vào commit kế tiếp.</td><td>Staging area (còn gọi là <em>index</em>)</td></tr>
+<tr><td><strong>Committed</strong></td><td>Ảnh chụp đã lưu an toàn trong kho cục bộ.</td><td>Thư mục <code>.git</code></td></tr>
+</table>
+<div class="diagram">  WORKING TREE ──git add──►  STAGING AREA ──git commit──►  .git (kho cục bộ)
+   (modified)                  (staged)                     (committed)</div>
+<p>Hai điều làm người mới vấp:</p>
+<ol>
+<li><strong><code>git add</code> chụp file tại đúng lúc bạn add.</strong> Sửa tiếp sau đó thì phần sửa mới chỉ là <em>modified</em>, chưa được stage.<a class="cite" href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository">[2]</a></li>
+<li><strong><code>git commit</code> lấy những gì trong staging area, không lấy từ đĩa.</strong><a class="cite" href="https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F#_the_three_states">[1]</a> Commit xong vẫn chưa lên GitHub: mọi thứ còn trên máy bạn, kể cả khi mất mạng.</li>
+</ol>
+
+<h2>2. Kiểm tra (trả lời từ trí nhớ, đừng kéo lên)</h2>
+
+<div class="quiz" data-answer="0" data-why="Sửa xong mà chưa add thì file chỉ là modified.">
+<p class="q">1. Bạn vừa sửa <code>app.js</code> và chưa chạy lệnh nào. File đang ở trạng thái nào?</p>
+<button>Modified</button><button>Staged</button><button>Committed</button></div>
+
+<div class="quiz" data-answer="2" data-why="git add đánh dấu phiên bản của file ngay lúc bạn add, không theo dõi các lần sửa sau.">
+<p class="q">2. Sau <code>git add app.js</code>, staging area giữ bản nào của file?</p>
+<button>Bản mới nhất trên đĩa</button><button>Bản ở commit gần nhất</button><button>Bản tại thời điểm add</button></div>
+
+<div class="quiz" data-answer="1" data-why="Commit chụp staging area. Dòng sửa sau lúc add vẫn nằm ngoài, git status sẽ báo modified.">
+<p class="q">3. Bạn <code>git add app.js</code>, sửa thêm một dòng, rồi <code>git commit</code>. Dòng sửa thêm có trong commit không?</p>
+<button>Có, commit lấy từ đĩa</button><button>Không, commit lấy từ staging</button><button>Có, Git tự add lại</button></div>
+
+<div class="quiz" data-answer="1" data-why="add: working tree → staging. commit: staging → .git. push: .git → máy chủ.">
+<p class="q">4. Lệnh nào chuyển thay đổi từ staging area vào kho cục bộ?</p>
+<button><code>git add</code></button><button><code>git commit</code></button><button><code>git push</code></button></div>
+
+<div class="quiz" data-answer="2" data-why="Gần như mọi thao tác Git là cục bộ; toàn bộ lịch sử nằm trong .git trên máy bạn.">
+<p class="q">5. Bạn đã commit nhưng chưa push, và laptop mất mạng. Lịch sử commit đang ở đâu?</p>
+<button>Trên máy chủ GitHub</button><button>Chỉ trong staging area</button><button>Trong thư mục .git</button></div>
+
+<h2>3. Thực hành: đoán trước, chạy sau</h2>
+<p>Mở Git Bash. Ở mỗi bước, <strong>viết ra giấy</strong> bạn nghĩ <code>git status</code> sẽ báo gì, <em>rồi</em> mới chạy và mở đáp án. Đoán sai là tốt: đó là chỗ bạn học.</p>
+<pre>mkdir -p ~/git-lab/ngay02 &amp;&amp; cd ~/git-lab/ngay02
+git init -b main</pre>
+
+<h3>Bước 1</h3><pre>echo "Xin chào" &gt; ghi-chu.txt
+git status</pre>
+<details><summary>Đáp án (Git 2.43)</summary><pre>Untracked files:
+	ghi-chu.txt</pre><p>File mới mà Git chưa từng theo dõi là <em>untracked</em>. Nó chưa thuộc trạng thái nào trong ba trạng thái trên.</p></details>
+
+<h3>Bước 2</h3><pre>git add ghi-chu.txt
+git status</pre>
+<details><summary>Đáp án</summary><pre>Changes to be committed:
+	new file:   ghi-chu.txt</pre><p>"Changes to be committed" = <strong>staged</strong>.</p></details>
+
+<h3>Bước 3: cái bẫy</h3><pre>echo "Dòng 2" &gt;&gt; ghi-chu.txt
+git status</pre>
+<details><summary>Đáp án</summary><pre>Changes to be committed:
+	new file:   ghi-chu.txt
+
+Changes not staged for commit:
+	modified:   ghi-chu.txt</pre><p>Cùng một file xuất hiện <strong>hai lần</strong>: bản lúc add đang staged, còn "Dòng 2" chỉ là modified.</p></details>
+
+<h3>Bước 4</h3><pre>git commit -m "Thêm ghi chú"
+git status
+git status -s</pre>
+<details><summary>Đáp án</summary><pre>Changes not staged for commit:
+	modified:   ghi-chu.txt
+ M ghi-chu.txt</pre><p>Commit chỉ chứa "Xin chào". "Dòng 2" vẫn nằm ở working tree. Kiểm chứng bằng <code>git show HEAD:ghi-chu.txt</code>. Trong <code>-s</code>, cột trái là staging, cột phải là working tree: <code> M</code> nghĩa là "sửa nhưng chưa stage".</p></details>
+
+<h3>Bước 5: tự làm</h3>
+<p>Đưa repo về trạng thái <code>nothing to commit, working tree clean</code> với "Dòng 2" nằm trong commit thứ hai. Không có đáp án: <code>git status</code> chính là người chấm bài.</p>
+
+<h2>4. Tự đánh giá</h2>
+<p><label><input type="checkbox">Tôi giải thích được vì sao "Dòng 2" không vào commit đầu tiên.</label><br>
+<label><input type="checkbox">Tôi đọc được hai cột của <code>git status -s</code>.</label><br>
+<label><input type="checkbox">Bước 5 của tôi kết thúc bằng "working tree clean".</label></p>
+
+<h2>Đọc thêm (nguồn chính)</h2>
+<p><a href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository">Pro Git §2.2 · Recording Changes to the Repository</a>: phần "Checking the Status of Your Files" và "Short Status". Miễn phí, do chính dự án Git phát hành.</p>
+
+<p><small>[1] Pro Git, <a href="https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F">§1.3 What is Git?</a> · [2] Pro Git, <a href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository">§2.2</a></small></p>
+
+<div class="box">Chỗ nào chưa rõ, cứ hỏi giáo viên (Claude) trong thread học Git. Hỏi "tại sao" luôn đáng giá hơn học thuộc lệnh.</div>
+<nav class="course"><a href="../ngay-01-cai-dat/index.html">← Ngày 01</a><a href="../index.html">Mục lục</a><a href="../ngay-03-commit-co-chu-dich/index.html">Ngày 03 →</a></nav>
+</main></body></html>

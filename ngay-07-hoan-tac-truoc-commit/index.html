@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ngày 07 · Hoàn tác trước khi commit: git restore</title>
+<link rel="stylesheet" href="../assets/style.css"><script src="../assets/quiz.js"></script></head>
+<body data-day="07"><main>
+<div class="kicker">Ngày 07 · khoảng 30 phút</div>
+<h1>Hoàn tác trước khi commit: git restore</h1>
+<p id="score" class="score"></p>
+<h2>0. Ôn lại</h2>
+<div class="quiz" data-answer="2" data-why="--cached bỏ khỏi Git nhưng giữ file trên máy.">
+<p class="q">Lệnh nào ngừng theo dõi file mà vẫn giữ nó trên máy?</p>
+<button><code>git rm tên-file</code></button><button><code>git restore tên-file</code></button><button><code>git rm --cached tên-file</code></button></div>
+
+<div class="box win"><strong>Mục tiêu hôm nay:</strong> sửa hỏng một file thì đưa nó về như commit cuối; lỡ add nhầm thì gỡ khỏi staging mà không mất công sức.</div>
+
+<h2>1. Học</h2>
+<p>Chính <code>git status</code> gợi ý lệnh này cho bạn mỗi lần chạy.<a class="cite" href="https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things">[1]</a></p>
+<table><tr><th>Tình huống</th><th>Lệnh</th><th>Hậu quả</th></tr>
+<tr><td>Lỡ <code>git add</code> nhầm file</td><td><code>git restore --staged file</code></td><td>Gỡ khỏi staging. Nội dung bạn sửa <strong>vẫn còn</strong>.</td></tr>
+<tr><td>Sửa hỏng, muốn quay về bản commit cuối</td><td><code>git restore file</code></td><td>Phần sửa chưa commit <strong>mất vĩnh viễn</strong>.</td></tr></table>
+<div class="box"><strong>Cảnh báo từ Pro Git:</strong> <code>git restore file</code> là lệnh nguy hiểm. Mọi thay đổi chưa commit của file đó biến mất và Git không có bản sao để cứu.<a class="cite" href="https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things">[1]</a> Nguyên tắc: thứ gì đã commit thì gần như luôn cứu được, thứ chưa commit thì không.</div>
+<div class="diagram">  WORKING TREE  ◄── git restore ──  STAGING  ◄── git restore --staged ──  (gỡ khỏi staging)</div>
+
+<h2>2. Thực hành: đoán trước, chạy sau</h2>
+<pre>cd ~/git-lab/so-tay
+echo "XOÁ HẾT" &gt; README.md
+git status -s</pre>
+<h3>Bước 1: đưa README.md về như cũ</h3>
+<details><summary>Đáp án</summary><pre>git restore README.md
+git status -s     # không in gì
+cat README.md     # nội dung cũ đã trở lại</pre></details>
+<h3>Bước 2: add nhầm</h3>
+<pre>echo "nháp" &gt; nhap.txt
+echo "Đi chợ" &gt;&gt; viec-can-lam.txt
+git add .
+git status -s</pre>
+<p><strong>Nhiệm vụ:</strong> gỡ <code>nhap.txt</code> khỏi staging nhưng giữ <code>viec-can-lam.txt</code> trong staging. Đoán trước <code>git status -s</code> sẽ in gì, rồi kiểm tra.</p>
+<details><summary>Đáp án</summary><pre>git restore --staged nhap.txt
+git status -s
+M  viec-can-lam.txt
+?? nhap.txt</pre><p><code>nhap.txt</code> trở lại là untracked, file vẫn còn nguyên trên máy.</p></details>
+
+<h2>3. Kiểm tra</h2>
+<div class="quiz" data-answer="0" data-why="restore --staged chỉ đổi staging, không đụng vào nội dung file.">
+<p class="q">Sau <code>git restore --staged a.txt</code>, phần bạn sửa trong a.txt thế nào?</p>
+<button>Vẫn còn, chỉ hết staged</button><button>Mất hết, về bản cũ</button><button>Được commit tự động</button></div>
+<div class="quiz" data-answer="1" data-why="Thay đổi chưa commit bị ghi đè; Git không giữ bản sao nào.">
+<p class="q">Chạy nhầm <code>git restore a.txt</code> khi chưa commit. Cứu được không?</p>
+<button>Được, nhờ git reflog</button><button>Không, Git không giữ bản</button><button>Được, nhờ git log</button></div>
+<div class="quiz" data-answer="2" data-why="git status luôn in gợi ý lệnh hoàn tác phù hợp.">
+<p class="q">Quên lệnh hoàn tác, chỗ nhanh nhất để tra là?</p>
+<button>Tài liệu trên mạng</button><button>Lịch sử git log</button><button>Gợi ý trong git status</button></div>
+
+<h2>4. Tự đánh giá</h2>
+<p><label><input type="checkbox">Tôi phân biệt được <code>restore</code> và <code>restore --staged</code>.</label><br>
+<label><input type="checkbox">Tôi biết lệnh nào làm mất dữ liệu và luôn dừng lại nghĩ trước khi gõ nó.</label></p>
+<h2>Đọc thêm</h2>
+<p>Pro Git <a href="https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things">§2.4 Undoing Things</a>.</p>
+<p><small>[1] Pro Git §2.4</small></p>
+
+<div class="box">Chỗ nào chưa rõ, cứ hỏi giáo viên (Claude) trong thread học Git. Hỏi "tại sao" luôn đáng giá hơn học thuộc lệnh.</div>
+<nav class="course"><a href="../ngay-06-on-tap-1/index.html">← Ngày 06</a><a href="../index.html">Mục lục</a><a href="../ngay-08-xem-lai-phien-ban-cu/index.html">Ngày 08 →</a></nav>
+</main></body></html>
