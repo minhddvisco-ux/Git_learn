@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ngày 01 · Cài Git trên Windows và cấu hình lần đầu</title>
+<link rel="stylesheet" href="../assets/style.css"><script src="../assets/quiz.js"></script></head>
+<body data-day="01"><main>
+<div class="kicker">Ngày 01 · khoảng 30 phút</div>
+<h1>Cài Git trên Windows và cấu hình lần đầu</h1>
+<p id="score" class="score"></p>
+<div class="box win"><strong>Mục tiêu hôm nay:</strong> mở Git Bash, gõ <code>git config --global --list</code> và thấy tên, email, nhánh mặc định <code>main</code> của bạn.</div>
+
+<h2>1. Học</h2>
+<h3>Cài Git for Windows</h3>
+<ol>
+<li>Vào trang chính thức <a href="https://git-scm.com/install/windows">git-scm.com/install/windows</a> và tải bản <strong>x64 Setup</strong> (tháng 12/2026 là bản 2.56.1).</li>
+<li>Chạy file cài. Gần như mọi màn hình cứ để mặc định và bấm <em>Next</em>, trừ hai chỗ:
+<ul><li><strong>Choosing the default editor</strong>: chọn <em>Visual Studio Code</em> nếu máy có, nếu không thì chọn <em>Notepad</em>. Mặc định là Vim, rất khó dùng với người mới.</li>
+<li><strong>Adjusting the name of the initial branch</strong>: chọn <em>Override</em> và để là <code>main</code>.</li></ul></li>
+<li>Màn hình <em>line ending</em> giữ mặc định (<em>Checkout Windows-style, commit Unix-style</em>). Lựa chọn này giúp file của bạn không bị đổi ký tự xuống dòng lung tung.<a class="cite" href="https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration">[2]</a></li>
+</ol>
+<h3>Vì sao dùng Git Bash</h3>
+<p>Git for Windows cài kèm <strong>Git Bash</strong>, một cửa sổ dòng lệnh. Cả khoá học dùng Git Bash, nên mọi lệnh bạn thấy sẽ chạy y hệt. Mở bằng cách gõ "Git Bash" vào Start menu. Trong Git Bash, <code>~</code> là thư mục <code>C:\Users\TênBạn</code>, và ổ <code>C:</code> được viết là <code>/c/</code>.</p>
+<h3>Cấu hình một lần duy nhất</h3>
+<p>Mỗi commit đều ghi tên và email người tạo, nên Git cần biết bạn là ai.<a class="cite" href="https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup">[1]</a> Cờ <code>--global</code> nghĩa là áp dụng cho mọi dự án trên máy này.</p>
+
+<h2>2. Thực hành (trong Git Bash)</h2>
+<pre>git --version
+git config --global user.name  "Tên Của Bạn"
+git config --global user.email "email-ban@example.com"
+git config --global init.defaultBranch main
+git config --global --list</pre>
+<p>Lệnh cuối phải in ra đủ <code>user.name</code>, <code>user.email</code>, <code>init.defaultbranch=main</code>. Sau đó tạo thư mục luyện tập và mở nó trong File Explorer:</p>
+<pre>mkdir -p ~/git-lab
+cd ~/git-lab
+explorer .</pre>
+<details><summary>Gặp lỗi "git: command not found"?</summary><p>Bạn đang mở Command Prompt cũ từ trước khi cài. Đóng hết cửa sổ dòng lệnh, mở lại <strong>Git Bash</strong> từ Start menu.</p></details>
+
+<h2>3. Kiểm tra</h2>
+<div class="quiz" data-answer="1" data-why="Mỗi commit lưu tên và email người tạo; Git lấy từ user.name và user.email.">
+<p class="q">1. Vì sao phải đặt <code>user.name</code> và <code>user.email</code>?</p>
+<button>Để đăng nhập vào GitHub</button><button>Để ghi tên vào mỗi commit</button><button>Để Git tự sao lưu code</button></div>
+<div class="quiz" data-answer="2" data-why="--global ghi vào cấu hình của tài khoản Windows của bạn, dùng cho mọi repo.">
+<p class="q">2. Cờ <code>--global</code> có nghĩa là gì?</p>
+<button>Chỉ áp dụng repo hiện tại</button><button>Đẩy cấu hình lên GitHub</button><button>Áp dụng mọi repo trên máy</button></div>
+<div class="quiz" data-answer="0" data-why="Git Bash viết ổ C: thành /c/ và ~ là C:\Users\TênBạn.">
+<p class="q">3. Trong Git Bash, thư mục <code>C:\Users\An\Documents</code> viết thế nào?</p>
+<button><code>/c/Users/An/Documents</code></button><button><code>C:/Users/An/Documents/~</code></button><button><code>~/c/Users/An/Documents</code></button></div>
+
+<h2>4. Tự đánh giá</h2>
+<p><label><input type="checkbox">Git Bash mở được và <code>git --version</code> in ra số phiên bản.</label><br>
+<label><input type="checkbox"><code>git config --global --list</code> có tên, email và <code>main</code>.</label><br>
+<label><input type="checkbox">Thư mục <code>~/git-lab</code> đã có và tôi mở được nó trong File Explorer.</label></p>
+
+<h2>Đọc thêm</h2>
+<p>Pro Git <a href="https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup">§1.6 First-Time Git Setup</a>.</p>
+<p><small>[1] Pro Git §1.6 · [2] Pro Git <a href="https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration">§8.1, phần core.autocrlf</a></small></p>
+
+<div class="box">Chỗ nào chưa rõ, cứ hỏi giáo viên (Claude) trong thread học Git. Hỏi "tại sao" luôn đáng giá hơn học thuộc lệnh.</div>
+<nav class="course"><span></span><a href="../index.html">Mục lục</a><a href="../ngay-02-ba-trang-thai/index.html">Ngày 02 →</a></nav>
+</main></body></html>

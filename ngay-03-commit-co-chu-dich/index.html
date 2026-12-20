@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ngày 03 · Commit có chủ đích và đọc lịch sử</title>
+<link rel="stylesheet" href="../assets/style.css"><script src="../assets/quiz.js"></script></head>
+<body data-day="03"><main>
+<div class="kicker">Ngày 03 · khoảng 35 phút</div>
+<h1>Commit có chủ đích và đọc lịch sử</h1>
+<p id="score" class="score"></p>
+<h2>0. Ôn lại</h2>
+<div class="quiz" data-answer="2" data-why="Commit chụp staging area; phần sửa sau khi add vẫn là modified.">
+<p class="q">Bạn add file, sửa tiếp, rồi commit. Phần sửa sau có trong commit không?</p>
+<button>Có, Git tự add lại</button><button>Có, commit lấy từ đĩa</button><button>Không, commit lấy từ staging</button></div>
+
+<div class="box win"><strong>Mục tiêu hôm nay:</strong> khi sửa hai việc khác nhau cùng lúc, bạn tách được thành hai commit riêng, và đọc lại lịch sử bằng <code>git log</code>.</div>
+
+<h2>1. Học</h2>
+<h3>Một commit = một việc</h3>
+<p>Staging area tồn tại chính là để bạn <em>chọn</em> phần nào vào commit.<a class="cite" href="https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F#_the_three_states">[1]</a> Khi một commit chỉ làm một việc, sau này bạn dễ tìm lại, dễ hoàn tác đúng chỗ. Vì vậy hãy <code>git add tên-file</code> cụ thể thay vì luôn <code>git add .</code> (thêm tất cả).</p>
+<h3>Viết message tốt</h3>
+<p>Pro Git khuyên dòng đầu ngắn, khoảng 50 ký tự trở xuống, mô tả thay đổi ở thể mệnh lệnh.<a class="cite" href="https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project#_commit_guidelines">[2]</a> Với dự án cá nhân bằng tiếng Việt: bắt đầu bằng động từ.</p>
+<table><tr><th>Nên</th><th>Không nên</th></tr>
+<tr><td><code>Thêm trang liên hệ</code></td><td><code>update</code></td></tr>
+<tr><td><code>Sửa lỗi tính tổng sai khi giỏ trống</code></td><td><code>sửa linh tinh</code></td></tr></table>
+<h3>Đọc lịch sử</h3>
+<table><tr><th>Lệnh</th><th>Cho bạn thấy</th></tr>
+<tr><td><code>git log</code></td><td>Đầy đủ: mã hash, tác giả, ngày, message. Bấm <code>q</code> để thoát.</td></tr>
+<tr><td><code>git log --oneline</code></td><td>Mỗi commit một dòng: hash rút gọn và message</td></tr>
+<tr><td><code>git show &lt;hash&gt;</code></td><td>Một commit cụ thể đã thay đổi những gì</td></tr></table>
+
+<h2>2. Thực hành</h2>
+<pre>mkdir -p ~/git-lab/so-tay &amp;&amp; cd ~/git-lab/so-tay
+git init
+echo "# Sổ tay" &gt; README.md
+echo "Mua sữa" &gt; viec-can-lam.txt
+git add README.md
+git commit -m "Thêm README"
+git add viec-can-lam.txt
+git commit -m "Thêm danh sách việc cần làm"</pre>
+<p>Bây giờ sửa <strong>cả hai</strong> file cùng lúc:</p>
+<pre>echo "Ghi chú cá nhân của tôi." &gt;&gt; README.md
+echo "Gọi cho mẹ" &gt;&gt; viec-can-lam.txt
+git status</pre>
+<p><strong>Nhiệm vụ:</strong> tạo hai commit riêng, mỗi commit chỉ chứa một file, với message tự bạn viết. Kiểm tra bằng:</p>
+<pre>git log --oneline
+git show HEAD --stat</pre>
+<details><summary>Kết quả đúng trông như thế nào</summary><p><code>git log --oneline</code> có 4 dòng. <code>git show HEAD --stat</code> chỉ liệt kê <strong>một</strong> file. <code>git status</code> báo <code>working tree clean</code>.</p></details>
+
+<h2>3. Kiểm tra</h2>
+<div class="quiz" data-answer="0" data-why="Add từng file cho phép tách thay đổi thành các commit một việc.">
+<p class="q">Bạn sửa hai việc không liên quan. Cách tốt nhất?</p>
+<button>Add từng file, commit hai lần</button><button>Add tất cả, commit một lần</button><button>Commit trước, add sau cũng được</button></div>
+<div class="quiz" data-answer="1" data-why="Message nên nói rõ thay đổi gì, bắt đầu bằng động từ, ngắn gọn.">
+<p class="q">Message nào tốt nhất?</p>
+<button><code>cập nhật file mới</code></button><button><code>Thêm nút đăng xuất</code></button><button><code>sửa vài chỗ nhỏ</code></button></div>
+<div class="quiz" data-answer="2" data-why="git show hiển thị chi tiết thay đổi của một commit.">
+<p class="q">Muốn xem một commit cụ thể đã đổi những gì, dùng lệnh nào?</p>
+<button><code>git status &lt;hash&gt;</code></button><button><code>git diff --oneline</code></button><button><code>git show &lt;hash&gt;</code></button></div>
+
+<h2>4. Tự đánh giá</h2>
+<p><label><input type="checkbox">Repo <code>so-tay</code> có 4 commit, mỗi commit một việc.</label><br>
+<label><input type="checkbox">Tôi thoát được màn hình <code>git log</code> bằng phím <code>q</code>.</label><br>
+<label><input type="checkbox">Message của tôi đều bắt đầu bằng động từ.</label></p>
+<h2>Đọc thêm</h2>
+<p>Pro Git <a href="https://git-scm.com/book/en/v2/Git-Basics-Viewing-the-Commit-History">§2.3 Viewing the Commit History</a>.</p>
+<p><small>[1] Pro Git §1.3 · [2] Pro Git <a href="https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project">§5.2 Commit Guidelines</a></small></p>
+
+<div class="box">Chỗ nào chưa rõ, cứ hỏi giáo viên (Claude) trong thread học Git. Hỏi "tại sao" luôn đáng giá hơn học thuộc lệnh.</div>
+<nav class="course"><a href="../ngay-02-ba-trang-thai/index.html">← Ngày 02</a><a href="../index.html">Mục lục</a><a href="../ngay-04-xem-thay-doi/index.html">Ngày 04 →</a></nav>
+</main></body></html>

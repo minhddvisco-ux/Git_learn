@@ -1,0 +1,35 @@
+/* Shared stylesheet for every lesson and reference page */
+:root{--ink:#1d1d1f;--muted:#6b6b70;--paper:#fffff8;--accent:#b3471d;--ok:#2e7d32;--bad:#c62828;--rule:#e6e2d6;--code:#f4f1e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 "Iowan Old Style","Palatino Linotype",Georgia,serif}
+main{max-width:46rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1{font-weight:400;font-size:2.2rem;line-height:1.2;margin:.2rem 0 1rem}
+h2{font-weight:400;font-size:1.45rem;margin:2.6rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1.4rem}
+h3{font-size:1.05rem;margin:1.6rem 0 .3rem}
+.kicker{font:600 .8rem/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:1.15rem;color:var(--muted)}
+a{color:var(--accent)}
+code,pre{font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:var(--code);border-radius:4px}
+code{padding:.1em .35em}
+pre{padding:1rem;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:1rem 0}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 .8rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.box{border-left:3px solid var(--accent);background:#fbf6ea;padding:.8rem 1rem;margin:1.2rem 0}
+.win{border-left-color:var(--ok);background:#eef6ee}
+.cite{font-size:.8rem;vertical-align:super}
+.diagram{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre;background:var(--code);padding:1rem;overflow-x:auto}
+nav.course{font:.9rem system-ui,sans-serif;display:flex;justify-content:space-between;border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem}
+/* quiz component (assets/quiz.js) */
+.quiz{margin:1.4rem 0;padding:1rem 1.2rem;border:1px solid var(--rule);border-radius:6px;background:#fff}
+.quiz p.q{margin:0 0 .6rem;font-weight:600}
+.quiz button{display:block;width:100%;text-align:left;margin:.35rem 0;padding:.55rem .8rem;font:inherit;font-size:.95rem;background:var(--paper);border:1px solid var(--rule);border-radius:4px;cursor:pointer}
+.quiz button:hover{border-color:var(--accent)}
+.quiz button.right{border-color:var(--ok);background:#eef6ee}
+.quiz button.wrong{border-color:var(--bad);background:#fdecec}
+.quiz .why{margin:.6rem 0 0;font-size:.92rem;color:var(--muted)}
+details{margin:.8rem 0;padding:.6rem 1rem;background:#fff;border:1px solid var(--rule);border-radius:6px}
+details summary{cursor:pointer;font-weight:600}
+input[type=checkbox]{transform:scale(1.2);margin-right:.5rem}
+.score{font:600 .95rem system-ui,sans-serif;color:var(--accent)}
+@media print{body{background:#fff;font-size:12pt}main{max-width:none;padding:0}.quiz,details,nav.course{break-inside:avoid}a{color:inherit}}

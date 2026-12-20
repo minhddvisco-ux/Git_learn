@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ngày 04 · Xem chính xác bạn đã sửa gì: git diff</title>
+<link rel="stylesheet" href="../assets/style.css"><script src="../assets/quiz.js"></script></head>
+<body data-day="04"><main>
+<div class="kicker">Ngày 04 · khoảng 30 phút</div>
+<h1>Xem chính xác bạn đã sửa gì: git diff</h1>
+<p id="score" class="score"></p>
+<h2>0. Ôn lại</h2>
+<div class="quiz" data-answer="0" data-why="--oneline in mỗi commit trên một dòng.">
+<p class="q">Lệnh nào in lịch sử gọn, mỗi commit một dòng?</p>
+<button><code>git log --oneline</code></button><button><code>git show --oneline</code></button><button><code>git status --oneline</code></button></div>
+
+<div class="box win"><strong>Mục tiêu hôm nay:</strong> trước mỗi commit, bạn xem được chính xác dòng nào sẽ vào commit và dòng nào chưa.</div>
+
+<h2>1. Học</h2>
+<p><code>git status</code> chỉ cho biết <em>file nào</em> thay đổi. <code>git diff</code> cho biết <em>dòng nào</em>.<a class="cite" href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository#_git_diff_staged">[1]</a> Hai lệnh cần nhớ so sánh hai cặp vùng khác nhau:</p>
+<div class="diagram">  WORKING TREE  ◄── git diff ──►  STAGING AREA  ◄── git diff --staged ──►  COMMIT CUỐI (HEAD)
+  "đã sửa, chưa add"                              "đã add, sắp commit"</div>
+<h3>Đọc một diff</h3>
+<pre>@@ -1 +1,2 @@
+ Dòng 1
++Dòng 2</pre>
+<p>Dòng bắt đầu bằng <code>+</code> là thêm vào, <code>-</code> là bị xoá, dấu cách là không đổi (chỉ để làm ngữ cảnh). Nếu diff dài, bấm <code>q</code> để thoát.</p>
+
+<h2>2. Thực hành: đoán trước, chạy sau</h2>
+<pre>cd ~/git-lab/so-tay
+echo "Tập thể dục" &gt;&gt; viec-can-lam.txt</pre>
+<h3>Bước 1: đoán xem <code>git diff</code> in gì, rồi chạy</h3>
+<details><summary>Đáp án</summary><p>Một dòng <code>+Tập thể dục</code>. Thay đổi đang ở working tree, chưa add.</p></details>
+<h3>Bước 2: chạy <code>git add viec-can-lam.txt</code>, rồi đoán <code>git diff</code></h3>
+<details><summary>Đáp án</summary><p><strong>Không in gì cả.</strong> Working tree và staging area giờ giống nhau. Nhiều người tưởng thay đổi đã biến mất, thật ra nó đã sang staging.</p></details>
+<h3>Bước 3: đoán <code>git diff --staged</code></h3>
+<details><summary>Đáp án</summary><p>Lại thấy <code>+Tập thể dục</code>: đây là thứ sẽ vào commit kế tiếp.</p></details>
+<h3>Bước 4: tự làm</h3>
+<p>Sửa thêm một dòng trong <code>README.md</code> mà <em>không</em> add. Lúc này <code>git diff</code> và <code>git diff --staged</code> phải cho ra hai kết quả khác nhau. Kiểm tra xong thì commit riêng từng file với message tử tế.</p>
+
+<h2>3. Kiểm tra</h2>
+<div class="quiz" data-answer="2" data-why="git diff so working tree với staging; đã add hết thì không còn gì khác.">
+<p class="q">Bạn vừa <code>git add</code> mọi thứ. <code>git diff</code> sẽ in gì?</p>
+<button>Toàn bộ dòng vừa add</button><button>Lỗi vì chưa commit</button><button>Không in gì cả</button></div>
+<div class="quiz" data-answer="1" data-why="--staged so staging area với commit cuối: đúng thứ sắp được commit.">
+<p class="q">Muốn xem chính xác những gì sắp vào commit, dùng lệnh nào?</p>
+<button><code>git diff HEAD~1</code></button><button><code>git diff --staged</code></button><button><code>git status --diff</code></button></div>
+<div class="quiz" data-answer="0" data-why="Dấu - ở đầu dòng nghĩa là dòng đó bị xoá.">
+<p class="q">Trong diff, dòng <code>-Mua sữa</code> nghĩa là gì?</p>
+<button>Dòng này đã bị xoá</button><button>Dòng này được thêm</button><button>Dòng này không đổi</button></div>
+
+<h2>4. Tự đánh giá</h2>
+<p><label><input type="checkbox">Tôi giải thích được vì sao <code>git diff</code> trống ngay sau khi add.</label><br>
+<label><input type="checkbox">Tôi đã tạo được tình huống <code>diff</code> và <code>diff --staged</code> khác nhau.</label><br>
+<label><input type="checkbox">Từ nay tôi chạy <code>git diff --staged</code> trước khi commit.</label></p>
+<h2>Đọc thêm</h2>
+<p>Pro Git <a href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository">§2.2, phần "Viewing Your Staged and Unstaged Changes"</a>.</p>
+<p><small>[1] Pro Git §2.2</small></p>
+
+<div class="box">Chỗ nào chưa rõ, cứ hỏi giáo viên (Claude) trong thread học Git. Hỏi "tại sao" luôn đáng giá hơn học thuộc lệnh.</div>
+<nav class="course"><a href="../ngay-03-commit-co-chu-dich/index.html">← Ngày 03</a><a href="../index.html">Mục lục</a><a href="../ngay-05-gitignore/index.html">Ngày 05 →</a></nav>
+</main></body></html>

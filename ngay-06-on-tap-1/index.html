@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ngày 06 · Ôn tập ngày 1 đến 5</title>
+<link rel="stylesheet" href="../assets/style.css"><script src="../assets/quiz.js"></script></head>
+<body data-day="06"><main>
+<div class="kicker">Ngày 06 · khoảng 30 phút</div>
+<h1>Ôn tập ngày 1 đến 5</h1>
+<p id="score" class="score"></p>
+<div class="box win"><strong>Mục tiêu hôm nay:</strong> làm lại từ đầu một dự án nhỏ <em>không mở lại bài cũ</em>. Nhớ lại khó khăn chính là lúc kiến thức bám vào trí nhớ dài hạn.</div>
+
+<h2>1. Kiểm tra trộn (đừng mở bài cũ)</h2>
+<div class="quiz" data-answer="1" data-why="File mới chưa add hiện trong mục Untracked files.">
+<p class="q">1. File vừa tạo, chưa add. <code>git status</code> xếp nó vào mục nào?</p>
+<button>Changes to be committed</button><button>Untracked files</button><button>Changes not staged for commit</button></div>
+<div class="quiz" data-answer="2" data-why="Cờ --global áp dụng cho mọi repo trên máy.">
+<p class="q">2. Đặt email cho mọi dự án trên máy dùng cờ nào?</p>
+<button><code>--all</code></button><button><code>--local</code></button><button><code>--global</code></button></div>
+<div class="quiz" data-answer="0" data-why="Cột trái là staging, cột phải là working tree; ' M' là sửa chưa stage.">
+<p class="q">3. <code>git status -s</code> in <code> M app.js</code> (M ở cột phải). Nghĩa là?</p>
+<button>Đã sửa, chưa stage</button><button>Đã stage, chưa commit</button><button>File mới, chưa theo dõi</button></div>
+<div class="quiz" data-answer="2" data-why="git diff so working tree với staging; đã add hết thì không còn khác biệt.">
+<p class="q">4. Sửa file, add, rồi chạy <code>git diff</code>. Thấy gì?</p>
+<button>Dòng vừa sửa có dấu +</button><button>Thông báo lỗi chưa commit</button><button>Không thấy gì cả</button></div>
+<div class="quiz" data-answer="1" data-why=".gitignore chỉ áp dụng cho file chưa được theo dõi; cần git rm --cached.">
+<p class="q">5. File <code>.env</code> đã lỡ commit. Thêm vào .gitignore là đủ chưa?</p>
+<button>Đủ, Git tự ngừng theo dõi</button><button>Chưa, cần git rm --cached</button><button>Chưa, cần xoá file khỏi máy</button></div>
+<div class="quiz" data-answer="0" data-why="Commit chỉ ở .git trên máy cho tới khi bạn push.">
+<p class="q">6. Commit xong, chưa push. Commit nằm ở đâu?</p>
+<button>Trong .git trên máy</button><button>Trên GitHub của bạn</button><button>Trong staging area thôi</button></div>
+
+<h2>2. Thử thách không gợi ý</h2>
+<p>Tạo repo <code>~/git-lab/cong-thuc</code> và đạt được <strong>đúng</strong> trạng thái cuối sau:</p>
+<ol>
+<li>Có đúng 3 commit, mỗi commit một việc, message bắt đầu bằng động từ.</li>
+<li>Có <code>.gitignore</code> chặn <code>*.tmp</code> và thư mục <code>anh-nhap/</code>.</li>
+<li>Trong thư mục có file <code>nhap.tmp</code> và <code>anh-nhap/1.jpg</code> nhưng chúng không bao giờ xuất hiện trong <code>git status</code>.</li>
+<li>Có một file <code>pho.txt</code> trong đó dòng cuối đã sửa nhưng <em>chưa</em> commit.</li>
+</ol>
+<h3>Tự chấm</h3>
+<pre>git log --oneline        # đúng 3 dòng
+git status -s            # đúng 1 dòng: " M pho.txt"
+git check-ignore -v nhap.tmp anh-nhap/1.jpg   # cả hai đều bị chặn</pre>
+<p>Kẹt ở đâu, hãy ghi lại và hỏi giáo viên. Chỗ kẹt chính là bài tiếp theo bạn cần.</p>
+
+<h2>3. Tự đánh giá</h2>
+<p><label><input type="checkbox">Quiz đúng ít nhất 5/6 câu mà không mở bài cũ.</label><br>
+<label><input type="checkbox">Ba lệnh tự chấm đều ra đúng kết quả.</label></p>
+
+<div class="box">Chỗ nào chưa rõ, cứ hỏi giáo viên (Claude) trong thread học Git. Hỏi "tại sao" luôn đáng giá hơn học thuộc lệnh.</div>
+<nav class="course"><a href="../ngay-05-gitignore/index.html">← Ngày 05</a><a href="../index.html">Mục lục</a><a href="../ngay-07-hoan-tac-truoc-commit/index.html">Ngày 07 →</a></nav>
+</main></body></html>

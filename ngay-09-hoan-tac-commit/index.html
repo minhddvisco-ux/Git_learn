@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ngày 09 · Hoàn tác một commit: amend, reset, revert</title>
+<link rel="stylesheet" href="../assets/style.css"><script src="../assets/quiz.js"></script></head>
+<body data-day="09"><main>
+<div class="kicker">Ngày 09 · khoảng 35 phút</div>
+<h1>Hoàn tác một commit: amend, reset, revert</h1>
+<p id="score" class="score"></p>
+<h2>0. Ôn lại</h2>
+<div class="quiz" data-answer="0" data-why="restore --source lấy file từ commit chỉ định về working tree.">
+<p class="q">Lệnh nào lấy lại file ở commit cũ về máy?</p>
+<button><code>git restore --source=&lt;hash&gt;</code></button><button><code>git show --restore &lt;hash&gt;</code></button><button><code>git log --restore &lt;hash&gt;</code></button></div>
+
+<div class="box win"><strong>Mục tiêu hôm nay:</strong> commit sai thì chọn đúng một trong ba cách sửa, và biết khi nào cách nào an toàn.</div>
+
+<h2>1. Học</h2>
+<table><tr><th>Tình huống</th><th>Lệnh</th><th>Lịch sử</th></tr>
+<tr><td>Commit vừa tạo sai message hoặc quên một file</td><td><code>git commit --amend</code></td><td>Thay commit cuối bằng commit mới<a class="cite" href="https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things">[1]</a></td></tr>
+<tr><td>Muốn "rút lại" commit cuối, giữ nguyên thay đổi để làm lại</td><td><code>git reset --soft HEAD~1</code></td><td>Commit cuối biến mất, thay đổi quay về staging<a class="cite" href="https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified">[2]</a></td></tr>
+<tr><td>Commit cũ gây lỗi, muốn đảo ngược nó</td><td><code>git revert &lt;hash&gt;</code></td><td>Thêm một commit mới làm ngược lại; không xoá gì<a class="cite" href="https://git-scm.com/docs/git-revert">[3]</a></td></tr></table>
+<div class="box"><strong>Quy tắc an toàn:</strong> <code>amend</code> và <code>reset</code> <em>viết lại</em> lịch sử, chỉ dùng cho commit chưa đưa lên GitHub. Commit đã chia sẻ thì dùng <code>revert</code>.<a class="cite" href="https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things">[1]</a> Bạn sẽ gặp <code>git reset --hard</code> trên mạng: nó xoá luôn thay đổi chưa commit, tránh dùng cho tới chặng 4.</div>
+
+<h2>2. Thực hành</h2>
+<pre>cd ~/git-lab/so-tay
+echo "Học Git" &gt;&gt; viec-can-lam.txt
+git add viec-can-lam.txt
+git commit -m "them viec"</pre>
+<h3>Bước 1: sửa message xấu</h3>
+<pre>git commit --amend -m "Thêm việc học Git"
+git log --oneline -3</pre>
+<details><summary>Đáp án</summary><p>Dòng trên cùng giờ là "Thêm việc học Git" với <strong>mã hash khác</strong>: amend tạo commit mới thay thế, không sửa commit cũ.</p></details>
+<h3>Bước 2: rút lại commit</h3>
+<pre>git reset --soft HEAD~1
+git status -s
+git log --oneline -3</pre>
+<details><summary>Đáp án</summary><p><code>M  viec-can-lam.txt</code> (đã stage), và commit "Thêm việc học Git" không còn trong log. Commit lại: <code>git commit -m "Thêm việc học Git"</code>.</p></details>
+<h3>Bước 3: tự làm với revert</h3>
+<p>Đảo ngược commit "Thêm việc học Git" bằng <code>revert</code>. <strong>Tự chấm:</strong> "Học Git" biến mất khỏi file, nhưng <code>git log --oneline</code> có <em>cả</em> commit gốc lẫn một commit <code>Revert "..."</code>.</p>
+<details><summary>Gợi ý</summary><p><code>git revert --no-edit HEAD</code>. Bỏ <code>--no-edit</code> thì Git mở trình soạn thảo bạn chọn ở ngày 1 để sửa message.</p></details>
+
+<h2>3. Kiểm tra</h2>
+<div class="quiz" data-answer="2" data-why="revert thêm commit đảo ngược, không viết lại lịch sử đã chia sẻ.">
+<p class="q">Commit đã lên GitHub bị lỗi. Cách an toàn để hoàn tác?</p>
+<button><code>git commit --amend</code></button><button><code>git reset --soft HEAD~1</code></button><button><code>git revert &lt;hash&gt;</code></button></div>
+<div class="quiz" data-answer="0" data-why="--soft chỉ dời con trỏ commit; thay đổi nằm lại trong staging.">
+<p class="q">Sau <code>git reset --soft HEAD~1</code>, thay đổi của commit đó ở đâu?</p>
+<button>Trong staging area</button><button>Đã bị xoá mất</button><button>Trên GitHub</button></div>
+<div class="quiz" data-answer="1" data-why="amend tạo commit mới thay thế, nên hash đổi.">
+<p class="q">Sau <code>git commit --amend</code>, mã hash của commit cuối thế nào?</p>
+<button>Giữ nguyên như cũ</button><button>Đổi thành hash mới</button><button>Bị xoá khỏi log</button></div>
+
+<h2>4. Tự đánh giá</h2>
+<p><label><input type="checkbox">Tôi chọn đúng amend, reset --soft hay revert cho từng tình huống.</label><br>
+<label><input type="checkbox">Tôi biết vì sao không amend/reset commit đã đưa lên GitHub.</label></p>
+<h2>Đọc thêm</h2>
+<p>Pro Git <a href="https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified">§7.7 Reset Demystified</a> (đọc phần đầu, phần sau dành cho chặng 4).</p>
+<p><small>[1] Pro Git §2.4 · [2] Pro Git §7.7 · [3] <a href="https://git-scm.com/docs/git-revert">git-revert docs</a></small></p>
+
+<div class="box">Chỗ nào chưa rõ, cứ hỏi giáo viên (Claude) trong thread học Git. Hỏi "tại sao" luôn đáng giá hơn học thuộc lệnh.</div>
+<nav class="course"><a href="../ngay-08-xem-lai-phien-ban-cu/index.html">← Ngày 08</a><a href="../index.html">Mục lục</a><a href="../ngay-10-kiem-tra-chang-1/index.html">Ngày 10 →</a></nav>
+</main></body></html>
